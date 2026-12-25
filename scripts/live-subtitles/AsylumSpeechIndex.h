@@ -25,6 +25,7 @@ namespace helen {
                 const auto inserted = result.try_emplace(wording, lines);
                 if (!inserted.second) {
                     CaptionCue& known = inserted.first->second.front();
+                    if (known.CatalogEvent != cue.CatalogEvent) { known.CatalogEvent.reset(); }
                     if (known.Speaker && (!cue.Speaker || known.Speaker->Name != cue.Speaker->Name ||
                         known.Speaker->Rgb != cue.Speaker->Rgb)) {
                         known.Speaker.reset();

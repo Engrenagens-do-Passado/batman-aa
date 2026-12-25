@@ -17,12 +17,44 @@ static void CheckMixedUses() {
     }
 }
 
+/** @brief Retain repeated attribution to one event and permanently deny an ID shared by different events. */
+static void CheckCatalogIdentity() {
+    using namespace helen;
+    using namespace std::chrono_literals;
+    CaptionCatalog::Tracks events;
+    CaptionCue first{0ms, 1s, L"Same words", CaptionSpeaker{L"One", 0xffffff}, CaptionKind::Radio};
+    first.CatalogEvent = L"wave:one";
+    events[L"wave:one"] = {first};
+    const auto unique = AsylumSpeechIndex::Build(events);
+    if (unique.at(L"Same words").front().CatalogEvent != first.CatalogEvent) {
+        throw std::runtime_error("Unique Asylum event lost its catalog identity");
+    }
+    events[L"wave:repeat"] = {first};
+    const auto repeated = AsylumSpeechIndex::Build(events);
+    if (repeated.at(L"Same words").front().CatalogEvent != first.CatalogEvent) {
+        throw std::runtime_error("Repeated Asylum event lost its catalog identity");
+    }
+    CaptionCue other = first;
+    other.CatalogEvent = L"wave:two";
+    other.Text = L" Same\nwords ";
+    events[L"wave:two"] = {other};
+    events[L"wave:zrepeat"] = {first};
+    const auto ambiguous = AsylumSpeechIndex::Build(events);
+    const CaptionCue& display = ambiguous.at(L"Same words").front();
+    if (display.CatalogEvent || std::wstring_view(display.CatalogKey()) != L"ambiguous" ||
+        !display.Speaker || display.Speaker->Name != L"One" || display.Speaker->Rgb != 0xffffff ||
+        display.Kind != CaptionKind::Radio || display.Text != L"[Radio] Same words") {
+        throw std::runtime_error("Asylum event collision restored an ID or changed presentation");
+    }
+}
+
 /** @brief Verify English GOTY assets through the exact native lookup path used by the game. */
 int wmain(int argc, wchar_t** argv) {
     if (argc != 2) { return 2; }
     using namespace helen;
     try {
         CheckMixedUses();
+        CheckCatalogIdentity();
         const auto movies = CaptionCatalog::ReadTimed(argv[1], "batman-arkham-asylum", "GOTY-PC-576-21-INT", "en");
         const auto waves = CaptionCatalog::ReadTriggered(argv[1], "batman-arkham-asylum", "GOTY-PC-576-21-INT", "en");
         const auto index = AsylumSpeechIndex::Build(waves);

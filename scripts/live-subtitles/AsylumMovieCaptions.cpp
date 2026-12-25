@@ -195,8 +195,9 @@ void helen::AsylumMovieCaptions::Refresh(unsigned width, unsigned height, std::s
             Visible.size(), Panel.has_value());
     } else {
         const auto& cue = lines.front();
-        Logf(L"[captions] speech rows=%d length=%zu speaker=%ls visible=%d",
-            SelectedRows, cue.Text.size(), cue.Speaker ? cue.Speaker->Name.c_str() : L"(unknown)", Panel.has_value());
+        Logf(L"[captions] speech rows=%d length=%zu speaker=%ls visible=%d catalog=%ls",
+            SelectedRows, cue.Text.size(), cue.Speaker ? cue.Speaker->Name.c_str() : L"(unknown)", Panel.has_value(),
+            cue.CatalogKey());
     }
 }
 
