@@ -1,0 +1,10 @@
+{
+  "byteSize": 20,
+  "fields": [
+    { "id": 5, "offset": 0, "writable": false },
+    { "id": 9, "offset": 4, "writable": false },
+    { "id": 4, "offset": 8, "writable": false },
+    { "id": 7, "offset": 12, "writable": false },
+    { "id": 2, "offset": 16, "writable": false }
+  ]
+}

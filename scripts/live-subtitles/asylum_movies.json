@@ -1,0 +1,85 @@
+{
+    "movie:101_Batmobile_Intro": {
+        "Joker": ["03", "04"]
+    },
+    "movie:102_Warden_intro": {
+        "Joker": ["01", "04", "07", "08"], "Warden": ["02", "09"],
+        "Frank_Boles": ["05"], "Batman": ["10"]
+    },
+    "movie:110_Harley_intro": {
+        "Harley_Quinn": ["01", "02", "03", "04", "05", "06", "07", "09", "10", "11"],
+        "Batman": ["08"]
+    },
+    "movie:115_Joker_on_cell": {
+        "Joker": ["01", "03", "04"], "Batman": ["02"]
+    },
+    "movie:116_Joker_on_cell_finale": {
+        "Joker": ["01", "02", "03", "05"]
+    },
+    "movie:201_Gordon_kidnapped": {
+        "Joker": ["01", "03", "05", "07", "08", "09", "11"], "Batman": ["02", "04", "06"]
+    },
+    "movie:204_Harley_dropslift": {
+        "Harley_Quinn": ["01", "04"], "Batman": ["06"]
+    },
+    "movie:209_Scarecrow_gas_intro": {
+        "Scarecrow": ["02", "05"]
+    },
+    "movie:211_Scarecrow_intro": {
+        "Scarecrow": ["03"]
+    },
+    "movie:213_Bane_intro": {
+        "Batman": ["A.03", "A.06", "02", "03", "06", "12"],
+        "Jim_Gordon": ["A.02", "A.04", "01", "04"],
+        "Joker": ["A.05", "A.07", "A.08", "08", "09", "10", "13"],
+        "Bane": ["05", "07"]
+    },
+    "movie:216_Batmobile_Bane_Attack": {
+        "Jim_Gordon": ["01", "04", "06", "10", "13"], "Bane": ["07"],
+        "Batman": ["02", "03", "05", "08", "09", "11", "14"]
+    },
+    "movie:307_Harley_kills_Young": {
+        "Penny_Young": ["01", "03", "05", "07", "09", "11", "12"],
+        "Batman": ["02", "04", "06", "08", "10", "13"],
+        "Harley_Quinn": ["14", "16", "18", "19"], "Warden": ["17"]
+    },
+    "movie:406_Joker_and_Harley_start_a_riot": {
+        "Poison_Ivy": ["01", "03", "05", "07", "09", "11"],
+        "Harley_Quinn": ["04", "06", "08", "10"], "Joker": ["13", "14"]
+    },
+    "movie:410_Locking_Harley_up": {
+        "Harley_Quinn": ["01", "02", "03", "06", "08", "10", "12", "13"],
+        "Batman": ["04", "05", "09", "14"]
+    },
+    "movie:412_Joker_Triggers_Venom_Patients": {
+        "Joker": ["02", "05"]
+    },
+    "movie:502_Ivys_plan": {
+        "Poison_Ivy": ["01", "02", "04", "07", "11", "13", "15"],
+        "Batman": ["03", "06", "10", "12", "14"]
+    },
+    "movie:504_Scarecrows_Peril": {
+        "Scarecrow": ["01", "02", "03"], "Batman": ["04"]
+    },
+    "movie:605_VenomIvy_Intro": {
+        "Poison_Ivy": ["01", "03", "04"], "Batman": ["02"]
+    },
+    "movie:703_JokersThrone": {
+        "Joker": ["01", "03", "04", "06"], "Batman": ["05"]
+    },
+    "movie:704_JokerTransform": {
+        "Joker": ["01", "02", "05", "09", "10", "12", "13", "14", "17", "18", "19"],
+        "Batman": ["06", "08"], "Jim_Gordon": ["07"]
+    },
+    "movie:705_BreakingNews": {
+        "Joker": ["02", "05", "06", "07", "08", "09", "10", "12", "13", "14"],
+        "Batman": ["11"]
+    },
+    "movie:707_JokerDefeat": {
+        "Joker": ["01", "02", "03", "05"], "Batman": ["04", "06", "07"]
+    },
+    "movie:709_Ending": {
+        "Oracle": ["01", "08"], "Jim_Gordon": ["02", "09", "10", "12"],
+        "Batman": ["11", "14"]
+    }
+}

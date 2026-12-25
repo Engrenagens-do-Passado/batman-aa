@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {verifyDelta} = require('../live-subtitles/Test-SubtitleDeltas.js');
+const root = path.resolve(process.argv[2]);
+const manifest = JSON.parse(fs.readFileSync(path.join(root,'files.json'),'utf8'));
+assert.deepEqual(Object.keys(manifest),['virtualFiles']);
+assert.equal(manifest.virtualFiles.length,1);
+const entry = manifest.virtualFiles[0];
+assert.ok(process.argv.length === 3 || (process.argv.length === 4 && process.argv[3] === '--subtitles'));
+assert.equal(entry.id,process.argv[3] === '--subtitles' ? 'combinedFrontendPackage' : 'graphicsFrontendPackage');
+assert.equal(entry.path,'BmGame/CookedPC/Maps/Frontend/Frontend.umap');
+assert.equal(entry.source.path,'assets/deltas/Frontend.umap.hgdelta');
+verifyDelta(root,entry,path.resolve(__dirname,'../../builder/extracted/frontend-retail/Frontend.umap'),'Frontend.umap');
+assert.deepEqual(fs.readdirSync(path.join(root,'assets/deltas')),['Frontend.umap.hgdelta']);
+console.log('GRAPHICS_PACKAGE_DELTA_PASS');

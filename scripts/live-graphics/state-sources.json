@@ -1,0 +1,20 @@
+{
+  "observationCount": 6,
+  "fields": [
+    { "observation": 0 },
+    { "observation": 1 },
+    { "payload": 2 },
+    { "payload": 3 },
+    { "payload": 4 },
+    { "payload": 5 },
+    { "payload": 6 },
+    { "payload": 7 },
+    { "payload": 8 },
+    { "payload": 9 },
+    { "observation": 2 },
+    { "payload": 11 },
+    { "observation": 3 },
+    { "observation": 4 },
+    { "observation": 5 }
+  ]
+}

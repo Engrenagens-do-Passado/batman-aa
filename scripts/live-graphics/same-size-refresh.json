@@ -1,0 +1,8 @@
+{
+  "site": { "rva": 11167142, "expectedBytes": "85c00f84da0d0000" },
+  "skipRva": 11170696,
+  "rebuildRva": 11167150,
+  "deviceOffset": 16,
+  "returnRvas": [11182319, 9157245, 11236194, 11245051],
+  "frameOffsets": [4, 12, 76, 132, 204]
+}

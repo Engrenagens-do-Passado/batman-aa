@@ -1,0 +1,13 @@
+{
+  "owner": { "rva": 36071360 },
+  "dataOffset": 8,
+  "maximumCount": 32768,
+  "vtable": {
+    "rva": 32323520,
+    "entries": [
+      { "offset": 4, "rva": 1377520 },
+      { "offset": 80, "rva": 1377264 },
+      { "offset": 84, "rva": 1392944 }
+    ]
+  }
+}

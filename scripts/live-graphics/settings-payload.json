@@ -1,0 +1,19 @@
+{
+  "byteSize": 684,
+  "fields": [
+    { "id": 0, "offset": 580, "writable": true },
+    { "id": 1, "offset": 540, "writable": true },
+    { "id": 2, "offset": 584, "writable": true },
+    { "id": 3, "offset": 52, "writable": true },
+    { "id": 4, "offset": 588, "writable": true },
+    { "id": 5, "offset": 40, "writable": true },
+    { "id": 6, "offset": 60, "writable": true },
+    { "id": 7, "offset": 72, "writable": true },
+    { "id": 8, "offset": 96, "writable": true },
+    { "id": 9, "offset": 48, "writable": true },
+    { "id": 11, "offset": 680, "writable": false },
+    { "id": 12, "offset": 572, "writable": true },
+    { "id": 13, "offset": 576, "writable": true },
+    { "id": 63, "offset": 36, "writable": false }
+  ]
+}

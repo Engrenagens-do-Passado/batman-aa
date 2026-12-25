@@ -1,0 +1,27 @@
+{
+  "fields": [
+    { "minimum": 0, "maximum": 1 },
+    { "minimum": 0, "maximum": 1 },
+    { "minimum": 0, "maximum": 5, "mapping": [
+      { "menu": 0, "native": 1, "aliases": [0] },
+      { "menu": 1, "native": 2 },
+      { "menu": 2, "native": 4 },
+      { "menu": 3, "native": 8 },
+      { "menu": 5, "native": 16 }
+    ] },
+    { "minimum": 0, "maximum": 1 },
+    { "minimum": 0, "maximum": 1 },
+    { "minimum": 0, "maximum": 1 },
+    { "minimum": 0, "maximum": 1 },
+    { "minimum": 0, "maximum": 1 },
+    { "minimum": 0, "maximum": 1, "mapping": [
+      { "menu": 0, "native": 1 },
+      { "menu": 1, "native": 0 }
+    ] },
+    { "minimum": 0, "maximum": 1 },
+    { "minimum": 0, "maximum": 2 },
+    { "minimum": 0, "maximum": 1 },
+    { "minimum": 1, "maximum": 2147483647 },
+    { "minimum": 1, "maximum": 2147483647 }
+  ]
+}

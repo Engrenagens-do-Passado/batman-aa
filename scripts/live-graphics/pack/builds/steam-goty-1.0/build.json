@@ -1,0 +1,19 @@
+{
+  "id": "steam-goty-1.0",
+  "executable": "ShippingPC-BmGame.exe",
+  "match": {"fileSize": 38758728, "sha256": "4DAC1F5E2AC6710B7378FDCE74601F616F4753E3756CB5FDA63C7519CC2EB028"},
+  "startupCommands": [],
+  "liveScripts": ["batman.graphics.live"],
+  "enableD3d9TextureReplacementHooks": true,
+  "externalInterface": {
+    "id": "batman.menu", "kind": "x86-vtable",
+    "arguments": {"recordSize": 16, "tagOffset": 0, "tagWidth": 4, "numberOffset": 8, "numberTag": 3, "undefinedTag": 0},
+    "result": {"recordSize": 16, "tagOffset": 0, "tagWidth": 1, "numberOffset": 4, "numberTag": 3, "undefinedTag": 0},
+    "resultOffset": 2524, "originalMethodIndex": 1
+  },
+  "fileWriteRoutes": [{
+    "id": "graphics-session", "root": "documents",
+    "path": "Square Enix/Batman Arkham Asylum GOTY/BmGame/Config/BmEngine.ini",
+    "writePolicy": "redirect", "readPolicy": "redirected", "lifetime": "session"
+  }]
+}

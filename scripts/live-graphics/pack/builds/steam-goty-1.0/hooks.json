@@ -1,0 +1,16 @@
+{
+  "runtimeSlots": [],
+  "stateObservers": [],
+  "hooks": [{
+    "id": "batman.menu.shared", "shared": true, "requiresLiveInterface": "batman.menu",
+    "module": "ShippingPC-BmGame.exe", "rva": "0x015FD9D0", "expectedBytes": "8B118B5204",
+    "action": "inline-jump-to-pack-blob", "overwriteLength": 5, "resumeOffsetFromTarget": 5,
+    "blob": {
+      "assetPath": "assets/native/menu-dispatch.bin", "entryOffset": 0,
+      "relocations": [
+        {"offset": 1, "encoding": "abs32", "source": {"kind": "module-export", "module": "HelenGameHook.dll", "export": "HelenMenuDispatch"}},
+        {"offset": 6, "encoding": "rel32", "source": {"kind": "hook-resume"}}
+      ]
+    }
+  }]
+}

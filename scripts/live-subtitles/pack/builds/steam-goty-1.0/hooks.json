@@ -1,0 +1,37 @@
+{
+  "runtimeSlots": [
+    {"id": "subtitle.scale", "type": "float32", "initialValue": 4},
+    {"id": "caption.enabled", "type": "float32", "initialValue": 1},
+    {"id": "caption.names", "type": "float32", "initialValue": 1},
+    {"id": "caption.colors", "type": "float32", "initialValue": 1},
+    {"id": "caption.background", "type": "float32", "initialValue": 4}
+  ],
+  "stateObservers": [],
+  "hooks": [
+    {
+      "id": "subtitleTextScaleHook", "module": "ShippingPC-BmGame.exe",
+      "rva": "0x006B00DA", "expectedBytes": "D9E8D9542404D91C24",
+      "action": "inline-jump-to-pack-blob", "overwriteLength": 9, "resumeOffsetFromTarget": 45,
+      "blob": {
+        "assetPath": "assets/native/batman-global-text-scale.bin", "entryOffset": 0,
+        "relocations": [
+          {"offset": 2, "encoding": "abs32", "source": {"kind": "runtime-slot", "slot": "subtitle.scale"}},
+          {"offset": 36, "encoding": "abs32", "source": {"kind": "runtime-slot", "slot": "subtitle.scale"}},
+          {"offset": 58, "encoding": "rel32", "source": {"kind": "hook-resume"}}
+        ]
+      }
+    },
+    {
+      "id": "batman.menu.shared", "shared": true, "requiresLiveInterface": "batman.menu",
+      "module": "ShippingPC-BmGame.exe", "rva": "0x015FD9D0", "expectedBytes": "8B118B5204",
+      "action": "inline-jump-to-pack-blob", "overwriteLength": 5, "resumeOffsetFromTarget": 5,
+      "blob": {
+        "assetPath": "assets/native/menu-dispatch.bin", "entryOffset": 0,
+        "relocations": [
+          {"offset": 1, "encoding": "abs32", "source": {"kind": "module-export", "module": "HelenGameHook.dll", "export": "HelenMenuDispatch"}},
+          {"offset": 6, "encoding": "rel32", "source": {"kind": "hook-resume"}}
+        ]
+      }
+    }
+  ]
+}

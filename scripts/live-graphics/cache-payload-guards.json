@@ -1,0 +1,8 @@
+{
+  "fields": [
+    { "payloadField": 63, "section": "SystemSettings", "key": "DirectionalLightmaps", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "payloadField": 0, "section": "SystemSettings", "key": "Fullscreen", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "payloadField": 12, "section": "SystemSettings", "key": "ResX", "minimum": 1, "maximum": 2147483647, "format": "integer" },
+    { "payloadField": 13, "section": "SystemSettings", "key": "ResY", "minimum": 1, "maximum": 2147483647, "format": "integer" }
+  ]
+}

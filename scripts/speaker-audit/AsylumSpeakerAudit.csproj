@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DemakeHarnessRoot Condition="'$(DemakeHarnessRoot)' == ''">$(MSBuildThisFileDirectory)../../../../../helprojs/demake-harness</DemakeHarnessRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(DemakeHarnessRoot)/src/Unreal3/Unreal3.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+{
+  "owner": { "rva": 36375956 },
+  "vtable": {
+    "rva": 30573072,
+    "entries": [{ "offset": 0, "rva": 11203312 }]
+  },
+  "byteSize": 40,
+  "deviceOffset": 16,
+  "busyOffset": 36
+}

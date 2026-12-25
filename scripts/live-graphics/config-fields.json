@@ -1,0 +1,22 @@
+{
+  "kind": "session-ini",
+  "route": "graphics-session",
+  "allowedMask": 30719,
+  "fields": [
+    { "section": "SystemSettings", "key": "Fullscreen", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "SystemSettings", "key": "UseVsync", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "SystemSettings", "key": "MaxMultisamples", "minimum": 1, "maximum": 16, "format": "integer", "choices": [1, 2, 4, 8, 16] },
+    { "section": "SystemSettings", "key": "Bloom", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "SystemSettings", "key": "DynamicShadows", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "SystemSettings", "key": "MotionBlur", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "SystemSettings", "key": "Distortion", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "SystemSettings", "key": "FogVolumes", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "SystemSettings", "key": "DisableSphericalHarmonicLights", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "SystemSettings", "key": "AmbientOcclusion", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "Engine.Engine", "key": "PhysXLevel", "minimum": 0, "maximum": 2, "format": "integer" },
+    { "section": "SystemSettings", "key": "Stereo", "minimum": 0, "maximum": 1, "format": "boolean" },
+    { "section": "SystemSettings", "key": "ResX", "minimum": 1, "maximum": 2147483647, "format": "integer" },
+    { "section": "SystemSettings", "key": "ResY", "minimum": 1, "maximum": 2147483647, "format": "integer" },
+    { "section": "SystemSettings", "key": "DetailMode", "minimum": 0, "maximum": 2, "format": "integer" }
+  ]
+}

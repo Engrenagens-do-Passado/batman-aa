@@ -1,0 +1,31 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const {buildProfile} = require('./Build-Profile.js');
+const root = path.resolve(process.argv[2]);
+const pack = path.join(root,'packs/batman-aa-live-graphics');
+const build = path.join(pack,'builds/steam-goty-1.0');
+const profile = JSON.parse(fs.readFileSync(path.join(root,'config/live-profiles/batman.graphics.live.json'),'utf8'));
+assert.equal(profile.packId,'batman-aa-live-graphics');
+assert.deepEqual(profile,buildProfile(profile.workerSha256,profile.containerName));
+assert.equal(profile.workerSha256.toLowerCase(),crypto.createHash('sha256').update(fs.readFileSync(path.join(root,profile.worker))).digest('hex'));
+assert.ok(fs.existsSync(path.join(pack,profile.source)));
+for (const name of ['pack.json','builds/steam-goty-1.0/build.json','builds/steam-goty-1.0/hooks.json']) {
+    assert.ok(fs.readFileSync(path.join(pack,name)).equals(fs.readFileSync(path.join(__dirname,'pack',name))),name);
+}
+const recipeRoot = path.join(build,'recipes/graphics.apply');
+const recipe = JSON.parse(fs.readFileSync(path.join(recipeRoot,'graphics-recipe.json'),'utf8'));
+const recipeFiles = ['graphics-recipe.json',...Object.values(recipe.assets)].sort();
+assert.deepEqual(fs.readdirSync(recipeRoot).sort(),recipeFiles);
+for (const name of recipeFiles) assert.ok(fs.readFileSync(path.join(recipeRoot,name)).equals(fs.readFileSync(path.join(__dirname,name))),name);
+const files = JSON.parse(fs.readFileSync(path.join(build,'files.json'),'utf8'));
+assert.equal(files.virtualFiles.length,1);
+assert.equal(files.virtualFiles[0].id,'graphicsFrontendPackage');
+assert.ok(fs.existsSync(path.join(build,files.virtualFiles[0].source.path)));
+const packages = path.resolve(root,'../packages');
+assert.ok(fs.readFileSync(path.join(build,'files.json')).equals(fs.readFileSync(path.join(packages,'files.json'))));
+assert.ok(fs.readFileSync(path.join(build,files.virtualFiles[0].source.path)).equals(fs.readFileSync(path.join(packages,files.virtualFiles[0].source.path))));
+assert.ok(fs.readFileSync(path.join(build,'assets/native/menu-dispatch.bin')).equals(Buffer.from([0xBA,0,0,0,0,0xE9,0,0,0,0])));
+assert.equal(fs.existsSync(path.join(root,'HelenGameHook.dll')),false,'Pack staging must not silently include an unverified DLL');
+console.log('GRAPHICS_STAGED_PACK_PASS');

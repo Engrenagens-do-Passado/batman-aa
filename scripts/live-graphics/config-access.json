@@ -1,0 +1,9 @@
+{
+  "cache": { "rva": 36071344 },
+  "ownerThread": { "initializedRva": 36135144, "threadIdRva": 36135140 },
+  "filename": { "rva": 36106368, "capacity": 1024 },
+  "getBoolean": { "rva": 2245840, "expectedBytes": "6aff6888c9c60164a1000000005083ec0c5657a13043600233c4508d44241864" },
+  "getInteger": { "rva": 2245120, "expectedBytes": "6aff68f8c8c60164a1000000005083ec0c56a13043600233c4508d44241464a3" },
+  "findFile": { "rva": 2236704, "expectedBytes": "6aff6808c4c60164a1000000005083ec6053555657a13043600233c4508d4424" },
+  "readFile": { "rva": 2229408, "expectedBytes": "6aff6858c0c60164a1000000005083ec0c5657a13043600233c4508d44241864" }
+}

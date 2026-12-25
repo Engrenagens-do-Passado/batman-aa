@@ -1,0 +1,11 @@
+{
+  "eventId": 31,
+  "payloadMask": 13311,
+  "derivedTriggers": 1016,
+  "fullscreenField": 0,
+  "vsyncField": 1,
+  "samplesField": 2,
+  "scalarField": 10,
+  "widthField": 12,
+  "heightField": 13
+}

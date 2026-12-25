@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "batman.subtitle.live",
+  "packId": "batman-aa-live-subtitles",
+  "buildId": "steam-goty-1.0",
+  "source": "scripts/handler.js",
+  "worker": "script-runtime/HelenLiveWorker.exe",
+  "workerSha256": "REQUIRES_STAGED_WORKER_SHA256",
+  "containerName": "REQUIRES_FRESH_CONTAINER_IDENTITY",
+  "menu": {
+    "interface": "batman.menu",
+    "bindings": [
+      {"name": "Helen_SubtitleRead", "kind": "read-scalar", "target": "subtitle.scale"},
+      {"name": "Helen_SubtitleChange", "kind": "submit", "target": "subtitle.change"},
+      {"name": "Helen_SubtitleStatus", "kind": "status"},
+      {"name": "Helen_SubtitleClose", "kind": "cancel"},
+      {"name": "Helen_CaptionEnabledRead", "kind": "read-scalar", "target": "caption.enabled"},
+      {"name": "Helen_CaptionEnabledChange", "kind": "submit", "target": "caption.enabled"},
+      {"name": "Helen_CaptionNamesRead", "kind": "read-scalar", "target": "caption.names"},
+      {"name": "Helen_CaptionNamesChange", "kind": "submit", "target": "caption.names"},
+      {"name": "Helen_CaptionColorsRead", "kind": "read-scalar", "target": "caption.colors"},
+      {"name": "Helen_CaptionColorsChange", "kind": "submit", "target": "caption.colors"},
+      {"name": "Helen_CaptionBackgroundRead", "kind": "read-scalar", "target": "caption.background"},
+      {"name": "Helen_CaptionBackgroundChange", "kind": "submit", "target": "caption.background"}
+    ]
+  },
+  "events": [
+    {
+      "id": 23, "name": "subtitle.change",
+      "inputs": [{"minimum": 0, "maximum": 5, "integerOnly": true}],
+      "outputs": [{"minimum": 5, "maximum": 10, "integerOnly": true}, {"minimum": 1, "maximum": 8, "integerOnly": false}],
+      "target": {"kind": "persistent-ini-scalar", "setting": "subtitle.font", "slot": "subtitle.scale", "minimum": 5, "maximum": 10, "scalarMinimum": 1, "scalarMaximum": 8}
+    },
+    {
+      "id": 24, "name": "subtitle.initialize",
+      "inputs": [{"minimum": 0, "maximum": 1, "integerOnly": true}, {"minimum": 0, "maximum": 10, "integerOnly": true}],
+      "outputs": [{"minimum": 1, "maximum": 8, "integerOnly": false}],
+      "target": {"kind": "scalar", "slot": "subtitle.scale", "minimum": 1, "maximum": 8},
+      "initialize": {"kind": "persistent-ini", "setting": "subtitle.font"}
+    },
+    {
+      "id": 41, "name": "caption.enabled",
+      "inputs": [{"minimum": 0, "maximum": 1, "integerOnly": true}],
+      "outputs": [{"minimum": 0, "maximum": 1, "integerOnly": true}],
+      "target": {"kind": "scalar", "slot": "caption.enabled", "minimum": 0, "maximum": 1}
+    },
+    {
+      "id": 42, "name": "caption.names",
+      "inputs": [{"minimum": 0, "maximum": 1, "integerOnly": true}],
+      "outputs": [{"minimum": 0, "maximum": 1, "integerOnly": true}],
+      "target": {"kind": "scalar", "slot": "caption.names", "minimum": 0, "maximum": 1}
+    },
+    {
+      "id": 43, "name": "caption.colors",
+      "inputs": [{"minimum": 0, "maximum": 1, "integerOnly": true}],
+      "outputs": [{"minimum": 0, "maximum": 1, "integerOnly": true}],
+      "target": {"kind": "scalar", "slot": "caption.colors", "minimum": 0, "maximum": 1}
+    },
+    {
+      "id": 44, "name": "caption.background",
+      "inputs": [{"minimum": 0, "maximum": 4, "integerOnly": true}],
+      "outputs": [{"minimum": 0, "maximum": 4, "integerOnly": true}],
+      "target": {"kind": "scalar", "slot": "caption.background", "minimum": 0, "maximum": 4}
+    }
+  ]
+}

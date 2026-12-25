@@ -1,0 +1,35 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {buildProfile} = require('./Build-Profile.js');
+const root = path.join(__dirname,'pack');
+assert.ok(fs.existsSync(path.join(root,'pack.json')),'Graphics requires a new-format runtime pack definition');
+const pack = JSON.parse(fs.readFileSync(path.join(root,'pack.json'),'utf8'));
+const build = JSON.parse(fs.readFileSync(path.join(root,'builds/steam-goty-1.0/build.json'),'utf8'));
+const hooks = JSON.parse(fs.readFileSync(path.join(root,'builds/steam-goty-1.0/hooks.json'),'utf8'));
+const subtitleBuild = JSON.parse(fs.readFileSync(path.join(__dirname,'../live-subtitles/pack/builds/steam-goty-1.0/build.json'),'utf8'));
+const subtitleHooks = JSON.parse(fs.readFileSync(path.join(__dirname,'../live-subtitles/pack/builds/steam-goty-1.0/hooks.json'),'utf8'));
+assert.equal(pack.id,'batman-aa-live-graphics');
+assert.deepEqual(pack.builds,['steam-goty-1.0']);
+assert.deepEqual(pack.config,[]);
+assert.deepEqual(build.match,subtitleBuild.match);
+assert.deepEqual(build.externalInterface,subtitleBuild.externalInterface);
+assert.deepEqual(build.startupCommands,[]);
+assert.deepEqual(build.liveScripts,['batman.graphics.live']);
+assert.equal(build.enableD3d9TextureReplacementHooks,true,'Standalone graphics requires D3D9 presentation hooks even without subtitle textures');
+assert.equal(build.persistentIniSettings,undefined);
+assert.deepEqual(build.fileWriteRoutes,[{id:'graphics-session',root:'documents',path:'Square Enix/Batman Arkham Asylum GOTY/BmGame/Config/BmEngine.ini',writePolicy:'redirect',readPolicy:'redirected',lifetime:'session'}]);
+assert.deepEqual(hooks.runtimeSlots,[]);
+assert.deepEqual(hooks.stateObservers,[]);
+assert.deepEqual(hooks.hooks,[subtitleHooks.hooks.find(hook => hook.id === 'batman.menu.shared')]);
+const profile = buildProfile('A'.repeat(64),'HelenHook.Script.'+'1'.repeat(32));
+assert.equal(profile.packId,pack.id);
+assert.equal(profile.buildId,build.id);
+assert.equal(profile.id,build.liveScripts[0]);
+const recipe = JSON.parse(fs.readFileSync(path.join(__dirname,'graphics-recipe.json'),'utf8'));
+for (const asset of Object.values(recipe.assets)) {
+    assert.equal(path.basename(asset),asset,'Recipe assets must be flat explicit pack-owned files');
+    assert.ok(fs.statSync(path.join(__dirname,asset)).size > 0);
+}
+assert.equal(JSON.parse(fs.readFileSync(path.join(__dirname,recipe.assets.configFields),'utf8')).route,build.fileWriteRoutes[0].id);
+console.log('GRAPHICS_LIVE_DEFINITION_PASS');

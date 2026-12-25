@@ -1,0 +1,118 @@
+{
+  "Admin_A1": {
+    "Batman": ["BM_Bell_*"], "Henchman": ["HM_*", "Thug_*"], "Aaron_Cash": ["Cash_idle_*"]
+  },
+  "Admin_B1": {
+    "Batman": ["BATMAN_examines_glass*", "BM_Exit_*", "BM_Notes_01", "BM_Notes_03", "Young_Trail_Reminder*"],
+    "Oracle": ["BM_Notes_02"], "Joker": ["J_Intro*", "J_BM_Stairs_*", "Count_Comments_*", "2mins*", "Batman_Vent_*"],
+    "Hostage": ["Hostage_Reminder_*"]
+  },
+  "Admin_B2": {
+    "Batman": ["BM_Cash_*", "BM_Exit*", "BM_Prompt*"],
+    "Aaron_Cash": ["Cash_*", "Guard_on_Radio_*"], "Guard": ["G3_Idles_chair_*", "MG_C8Hostage*"],
+    "Henchman": ["Henchman_threats_*"]
+  },
+  "Admin_B3": {"Batman": ["Forens_Help_*"], "Henchman": ["thug_pull_door_loop_*", "Door_Barge_*"]},
+  "Admin_B4": {"Zsasz": ["Zsasz_Intro_*"], "Batman": ["Cant_Leave*"]},
+  "Admin_C1": {"Guard": ["GM2_Past_*"], "Batman": ["BM_Note*", "Gas*", "pods*"]},
+  "Admin_C8": {
+    "Hostage": ["Hostage_Batman_*", "Hostage_Help*", "Hostage_0[246]"],
+    "Henchman": ["Thug_idle_*", "Hostage_0[1357]"]
+  },
+  "Cave_A1": {"Batman": ["GRAPPLE_FAIL_*"]},
+  "Cave_B1": {"Batman": ["Trying_To_Exit*", "BM_ON*"]},
+  "Cave_B4": {"Henchman": ["HM_Chat*"]},
+  "Cave_B5": {
+    "Batman": ["ALL_GATHERED*", "FIRST_ROOT_GATHERED*", "BM_det_*", "Not_now_*", "SILENCE_0[1356]", "BEACON_ON_0[24]"],
+    "Killer_Croc": ["Croc_*"], "Oracle": ["O_Rem_*", "SILENCE_0[24]", "BEACON_ON_0[13]"]
+  },
+  "Cave_C1": {"Killer_Croc": ["*Croc_Tease*"], "Joker": ["J_PostHM_TD_*"]},
+  "Cells_A1": {"Harley_Quinn": ["HQ_*"], "Arkham_PA": ["VoA_Floor_Deactivated*"]},
+  "Cells_B1": {"Harley_Quinn": ["HQ_*"], "Poison_Ivy": ["Ivy_idle_*"]},
+  "Cells_B2": {
+    "Batman": ["BM_WS_Codes_0[25]"], "Harley_Quinn": ["Joker_trap*"],
+    "Warden": ["WS_*", "Warden_idle_*", "BM_WS_Codes_0[134]"]
+  },
+  "Cells_B3": {"Harley_Quinn": ["HQ_*"], "Guard": ["GM3_*", "MG3_*"], "Louie_Green": ["LG_*"], "Batman": ["BM_NoExit_*"]},
+  "Cells_B4": {"Harley_Quinn": ["HQ_all_dead*"]},
+  "Cells_C3": {"Harley_Quinn": ["HQ_Cold*"]},
+  "FinalFight": {"Joker": ["COPTER*", "GOTHAM*", "INJUREDSTUCK*", "PULLFACE*", "RINGOUT*", "RoundStart*", "ShockGordon*", "THUGS*"]},
+  "Garden_A1": {"Poison_Ivy": ["IVY_thug_*"]},
+  "Garden_B1": {"Guard": ["Guard_*"], "Batman": ["Lift_Thoughts_*"], "Janitor": ["J_01*", "Janitor_Taunts_*"]},
+  "Garden_B3": {
+    "Batman": ["BM_dead*", "Bm_LAB_*", "BM_hostage_rescue*", "Hostage_Objective*"],
+    "Hostage": ["Hostage_Intro_01", "Post_J_*", "Post_RS_*"], "Henchman": ["Batman_Spotted_*", "Hostage_Intro_0[345]"],
+    "Joker": ["Joker_drop_*"]
+  },
+  "Garden_B4": {"Joker": ["JOKER_WORKS_0[234567]", "JOKER_WORKS_1[36]"]},
+  "Garden_B5": {"Batman": ["BM_POST_LINE_*", "LINE_NEED*"]},
+  "Garden_C1": {
+    "Guard": ["GM3_*"], "Batman": ["BM_Harley*", "Joker_Ivy_08"], "Joker": ["Joker_Ivy_0[12467]"],
+    "Poison_Ivy": ["Ivy_*", "Joker_Ivy_03"]
+  },
+  "Garden_C2": {
+    "Batman": ["BM_Follow*", "BM_Power*", "Joker_intro_0[14]"], "Joker": ["Joker_intro_0[25]", "Joker_intro_1[013]"],
+    "Hostage": ["Joker_intro_03"], "Henchman": ["Thug_idle_*"], "Poison_Ivy": ["IVY_*"]
+  },
+  "Garden_C6": {
+    "Janitor": ["Jan_idles_*"], "Henchman": ["Jan_loop_*", "Thug_Surprise*"], "Guard": ["guard_ivy_*"],
+    "Poison_Ivy": ["IVY_*", "Bodyguards_*"], "Eddie_Burlow": ["EB_post_*"], "William_North": ["WN_post_*"]
+  },
+  "Generic_guards": {
+    "Guard": ["MG[1234]*"], "William_North": ["North_Post_Joker*"], "Henry_Smith": ["smith_Post_Joker*"],
+    "Louie_Green": ["Green_Post_Joker*", "green_FW*", "green_Harley*"], "Zach_Franklin": ["ZF_*"],
+    "Kellerman": ["kellerman_*"]
+  },
+  "Kiosk": {"Joker": ["Wave_*"]},
+  "Max_A1": {
+    "Guard": ["Gen_Guards_*", "MG2_sees_BM*", "Guard_post_*", "Tunnel_prompt_*", "G1_G3_G8_Tunnel_intro_0[356]"],
+    "Henchman": ["Thug_Hunt_Batman*", "Thug_intro_*", "backup_*"], "Batman": ["Find_Frank*"]
+  },
+  "Max_B1": {
+    "Guard": ["BM_J_ELEV_1[234]", "G4_move_up*", "Elev_Arrive_Low_Chat_01", "Croc_0[138]", "Croc_1[34]"],
+    "Joker": ["BM_J_ELEV_16", "Elev_Arrive_Low_Chat_02", "Croc_09", "Croc_10"],
+    "Killer_Croc": ["Croc_0[57]"], "Arkham_PA": ["Sec_alerts*", "BM_J_ELEV_W_*", "Croc_1[12]"],
+    "Batman": ["BM_Up*"], "Henchman": ["HM_*"], "Scarecrow": ["Scarecrow_*"], "Harley_Quinn": ["Post_elev_H*"]
+  },
+  "Max_B3": {"Joker": ["joker_started*"], "Batman": ["BM_*", "Return_To_Crime_Scene_*"], "Henchman": ["Thug_Joker_*"]},
+  "Max_B4": {
+    "Batman": ["BM_*", "Gargoyle_Comment*"], "Guard": ["GM2_*", "MG4_*", "PostSave_MG*", "Presave_*MG*", "vent_Audio_0[45]"],
+    "Zach_Franklin": ["PostSave_ZF*", "Presave_ZF*"], "Doctor": ["Postsave_D2_toHostage_*"],
+    "Zsasz": ["ZSASZ_Threats_*", "ZSASZ_electro_*", "Zsasz_threat_to_BM*"], "Oracle": ["vent_Audio_01", "vent_Audio_11"]
+  },
+  "Max_B5": {
+    "Batman": ["BM_*", "Extractor*"], "Guard": ["Dying_guard_*", "Escort_Guard_*", "ExtFan_*", "Guards_Cry_*", "Hang_Conv_*", "Idle_Conv*", "Rescue_MG1*"],
+    "Henchman": ["Rescue_thug_*"], "Arkham_PA": ["VOA_*"], "Eddie_Burlow": ["EB_idles_*", "post_gas_EB_idle_*"]
+  },
+  "Max_B6": {"Batman": ["Bat_Track_G1*"], "Guard": ["Guard_*", "mg2_bm_HERE*"]},
+  "Max_C1": {
+    "Joker": ["J_to_Thug_*"], "Guard": ["Thug_Kill_guard_01"], "Henchman": ["Thug_Kill_guard_0[245]"],
+    "Harley_Quinn": ["Harley_*"], "Scarecrow": ["scarecrow_post_*"], "Ian_Kennedy": ["IK_idle_*"]
+  },
+  "Max_C5": {"Joker": ["J_0*"], "Henchman": ["HM_Guard_*"], "Arkham_PA": ["VOA_Elev_*"]},
+  "Max_C6": {"Batman": ["BM_Guards_*"], "Guard": ["Guard_Gets_Up*"], "Arkham_PA": ["Sec_*"]},
+  "Medical_A1": {
+    "Batman": ["BM_Exit_*", "BM_Safe_*", "J_Alive_*", "BM_D3_Elev_warn_02", "BM_D3_Elev_warn2_0[368]"],
+    "Penny_Young": ["BM_D3_Elev_warn2_0[24]"], "Aaron_Cash": ["BM_D3_Elev_warn2_05"],
+    "Doctor": ["D3_*", "BM_D3_Elev_warn_01"], "Orderly": ["OR1_*"], "Henchman": ["HM3_*"], "Joker": ["J_Lift*"]
+  },
+  "Medical_B1": {
+    "Batman": ["BM_*"], "Aaron_Cash": ["Cash_*"], "Doctor": ["D6_*"], "Guard": ["G8_*"],
+    "Henchman": ["HM_*", "Thugs_Taunting_Cash_*"], "Joker": ["Joker_To_Cash_Outro*"]
+  },
+  "Medical_B2": {"Doctor": ["D5_*"], "Henchman": ["HM_*"], "Joker": ["Joker_Intro_*"]},
+  "Medical_B3": {"Batman": ["BM_*"], "Doctor": ["D1_*"], "Penny_Young": ["DR_YOUNG_KILLED*"], "Henchman": ["THUG_KILL*"]},
+  "Medical_B4": {"Joker": ["Joker_scare2_*", "J_SC*"]},
+  "Medical_B6": {"Henchman": ["Batman_Spotted_*", "Gordon_executed_2_01*"], "Jim_Gordon": ["Gordon_executed_2_02"]},
+  "Medical_C0": {"Joker": ["J_find_docs_*"]},
+  "Medical_C2": {"Batman": ["BM_find_Gordon*", "Corpse_Thought*"], "Jim_Gordon": ["Gordon_Cries_*"]},
+  "Medical_C5": {
+    "Batman": ["BM_Trail_*", "Harley_Desk_03"], "Harley_Quinn": ["Harley_Desk_0[2469]", "Harley_Desk_1[14]"],
+    "Jim_Gordon": ["Harley_Desk_0[57]"], "Joker": ["Harley_Desk_08", "Harley_Desk_1[03]"]
+  },
+  "Overworld": {"Joker": ["Joker_Speech_*", "J_signup*"], "Poison_Ivy": ["IVY_*"]},
+  "Overworld_A1": {"Batman": ["Tobacco_Trail_Reminder_*", "Batman_Leaves_Hostage_*"], "Henchman": ["Batman_Spotted_*"], "Guard": ["Guard_post_*"]},
+  "Overworld_A2": {"Batman": ["Batmobile_Safe_*", "Crime_Scene_*", "Gel_Tutorial_*", "Pipe_Found*", "Tabacco_Scanned*", "Sniper_Tut*"], "Guard": ["C2_Guard_*"]},
+  "Overworld_A3": {"Joker": ["Joker_*"], "Guard": ["Patrolling_Guard_*", "Radio_Guard_post_*"], "Louie_Green": ["LG_RADIO_*"], "Batman": ["Vent_Hint*"]},
+  "Overworld_C2": {"Henchman": ["Thug_Surprise_*"]}
+}

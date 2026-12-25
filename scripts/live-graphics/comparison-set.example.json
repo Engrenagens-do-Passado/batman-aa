@@ -1,0 +1,69 @@
+{
+  "build": "steam-goty-1.0",
+  "scene": "FE_Benchmark",
+  "comparisons": [
+    {
+      "setting": "Bloom",
+      "hint": "Light spreads beyond bright edges.",
+      "crop": {
+        "x": 880,
+        "y": 72,
+        "width": 380
+      },
+      "off": {
+        "file": "Bloom-off.jpg",
+        "value": "False",
+        "frame": 475,
+        "sha256": "1AD38C04B5D98909872099DA520EA68652526EB3A1606E4A002FAB4C4F69BA30"
+      },
+      "on": {
+        "file": "Bloom-on.jpg",
+        "value": "True",
+        "frame": 476,
+        "sha256": "36AFC671C5EACAC4C154C300A010A5F1968DBDBEC10372CBC4D3E7612C384C6D"
+      }
+    },
+    {
+      "setting": "DynamicShadows",
+      "hint": "Look under the guard's feet.",
+      "crop": {
+        "x": 466,
+        "y": 492,
+        "width": 310
+      },
+      "off": {
+        "file": "DynamicShadows-off.jpg",
+        "value": "False",
+        "frame": 502,
+        "sha256": "BA939D6C96B3CA14DC286479E4206033911D945CAF2056DD884AFEB70C7FE1A2"
+      },
+      "on": {
+        "file": "DynamicShadows-on.jpg",
+        "value": "True",
+        "frame": 518,
+        "sha256": "01BAF56AAE4F3E40B75504C815DFB522A7C4FA87DD39B7E51BBB8F3C74570291"
+      }
+    },
+    {
+      "setting": "AmbientOcclusion",
+      "hint": "Compare shadows along the wall joints.",
+      "crop": {
+        "x": 862,
+        "y": 426,
+        "width": 380
+      },
+      "off": {
+        "file": "AmbientOcclusion-off.jpg",
+        "value": "False",
+        "frame": 522,
+        "sha256": "A538429A8833A134A1E9B32C669061414A89D7C3D4F4D6548F2771DFE3B1B64E"
+      },
+      "on": {
+        "file": "AmbientOcclusion-on.jpg",
+        "value": "True",
+        "frame": 530,
+        "sha256": "89DF3AE7AF64718F827E003BAB71D43317FEACB85B3B6191A9793050D75D46C6"
+      }
+    }
+  ]
+}

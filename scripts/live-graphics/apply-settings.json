@@ -1,0 +1,8 @@
+{
+  "entry": {
+    "rva": 8650896,
+    "expectedBytes": "83ec28833ddc3c6c020053568bd974118b7424388b4424345650e831fdffffeb"
+  },
+  "receiver": { "rva": 36440888, "byteSize": 728 },
+  "payloadBytes": 684
+}

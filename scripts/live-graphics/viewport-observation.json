@@ -1,0 +1,9 @@
+{
+  "secondaryOffset": 4,
+  "widthField": 0,
+  "heightField": 1,
+  "flagsField": 2,
+  "fullscreenMask": 1,
+  "childField": 4,
+  "busyField": 5
+}

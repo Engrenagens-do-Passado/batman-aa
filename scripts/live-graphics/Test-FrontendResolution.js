@@ -1,0 +1,87 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const fragment = path.join(__dirname,'GraphicsResolutionMethods.as.inc');
+assert.ok(fs.existsSync(fragment),'Resolution row must use the live draft');
+let status = 1;
+let request;
+const actual = [0,1,0,0,0,0,0,0,0,0,0,0,777,555,0];
+const catalogs = [[1280,720,1920,1080],[1024,768,777,555,0,1920,1080]];
+const context = vm.createContext({flash:{external:{ExternalInterface:{call(name,...args) {
+    if (name.startsWith('Helen_GraphicsRead_')) return actual[Number(name.slice(19))];
+    if (name === 'Helen_GraphicsApply') { request = args; return 0; }
+    if (name === 'Helen_GraphicsStatus') return status;
+    const catalog = name.startsWith('Helen_GraphicsModes') ? catalogs[0] : catalogs[1];
+    if (name.endsWith('Capture')) { assert.equal(args.length,0); return catalog.length; }
+    assert.ok(name.endsWith('Value')); assert.equal(args.length,1); return catalog[args[0]];
+}}}}});
+vm.runInContext(fs.readFileSync(process.argv[2],'utf8'),context);
+for (const name of ['GraphicsReadMethods.as.inc','GraphicsDraftMethods.as.inc','GraphicsRowMethods.as.inc','GraphicsScreenMethods.as.inc','GraphicsCatalogMethods.as.inc','GraphicsResolutionMethods.as.inc']) {
+    vm.runInContext(fs.readFileSync(path.join(__dirname,name),'utf8'),context);
+}
+const screen = {ReUpdate() {}};
+for (let index = 1; index <= 15; index++) screen['GraphicsRow'+index] = {Update() {}};
+context.InitializeGraphicsScreen(screen,14335,context.BatmanPolicy.ResolutionPolicy);
+const templates = fs.readFileSync(path.join(__dirname,'../../builder/tools/NativeSubtitleExePatcher/SubtitleSizeModBuilder/GraphicsOptionsShellScriptTemplates.cs'),'utf8');
+const start = templates.indexOf('onClipEvent(load){',templates.indexOf('private static string CreateResolutionRowClipAction')) + 'onClipEvent(load){'.length;
+let body = templates.slice(start,templates.indexOf('""";',start)).trim().slice(0,-1);
+const alignment = templates.indexOf('return """',templates.indexOf('private static string CreateEditableRowArrowAlignmentAction'))+'return """'.length;
+body = body.replace('{{CreateEditableRowArrowAlignmentAction()}}',templates.slice(alignment,templates.indexOf('""";',alignment)));
+if (process.argv[3]) {
+    const recovered = fs.readFileSync(path.join(process.argv[3],'DefineSprite_600_ScreenOptionsGraphics/frame_1/PlaceObject2_290_List_Template_133/CLIPACTIONRECORD onClipEvent(load).as'),'utf8').trim();
+    assert.ok(recovered.startsWith('onClipEvent(load){') && recovered.endsWith('}'));
+    body = recovered.slice('onClipEvent(load){'.length,-1);
+}
+const row = vm.createContext({_parent:{GraphicsOptionsController:context},Label:{text:''},ItemText:{text:''},LeftClicker:{_x:-50},RightClicker:{_x:50}});
+vm.runInContext(body,row); screen.GraphicsRow2 = row;
+assert.equal(row.ItemText.text,'777 x 555');
+row._xmouse = -20; row.RunAction(true);
+assert.equal(row.ItemText.text,'640 x 480');
+assert.equal(row.LeftClicker._visible,false);
+row._xmouse = 20; row.RunAction(true); row.Increment();
+assert.equal(row.ItemText.text,'800 x 600');
+assert.equal(context.GraphicsBaseline[12],777);
+assert.equal(row.HasChanged(),true);
+context.ApplyChanges();
+assert.equal(request[27],800); assert.equal(request[28],600);
+assert.equal(row.RightClicker._visible,false);
+actual[12] = 800; actual[13] = 600; status = 2; screen.onEnterFrame();
+assert.equal(row.ItemText.text,'800 x 600');
+assert.equal(row.HasChanged(),false);
+assert.equal(context.CanApply(),false);
+row.Increment();
+assert.equal(row.ItemText.text,'1024 x 768');
+row.RestoreInitialValue();
+assert.equal(row.ItemText.text,'800 x 600');
+assert.equal(context.SetResolutionIndex(-1),false);
+assert.equal(context.SetResolutionIndex(100),false);
+assert.equal(context.SetResolutionIndex(1.5),false);
+context.GraphicsSnapshot.Available[13] = false;
+assert.equal(context.SetResolutionIndex(0),false);
+assert.equal(context.GraphicsDraft[12],800,'Missing height must not allow a partial width edit');
+context.GraphicsSnapshot.Available[13] = true;
+context.GraphicsSupportedMask = 14335 & ~(1 << 12);
+assert.equal(context.SetResolutionIndex(0),false);
+assert.equal(context.GraphicsDraft[13],600,'Missing width authority must not allow a partial height edit');
+context.GraphicsSupportedMask = 14335;
+assert.equal(context.IncrementSetting(1),true);
+assert.deepEqual(Array.from(context.GraphicsDraft.slice(12,14)),[1920,1080]);
+assert.equal(context.GraphicsDraft[0],1);
+assert.equal(row.ItemText.text,'1920 x 1080');
+row.Decrement();
+assert.equal(row.ItemText.text,'1280 x 720');
+assert.equal(context.DecrementSetting(1),true);
+assert.equal(row.ItemText.text,'800 x 600','Returning to windowed restores its last pair');
+assert.equal(context.IncrementSetting(1),true);
+assert.equal(row.ItemText.text,'1280 x 720','Fullscreen remembers its chosen pair rather than always selecting desktop');
+assert.equal(context.DecrementSetting(1),true);
+context.FullscreenResolutionModes = [{Width:640,Height:480,Label:'640 x 480'}];
+const unchanged = Array.from(context.GraphicsDraft);
+assert.equal(context.IncrementSetting(1),false,'Unsupported remembered and desktop pairs must reject the switch');
+assert.deepEqual(Array.from(context.GraphicsDraft),unchanged);
+context.WindowedResolutionAvailable = false; row.Update();
+assert.equal(row.ItemText.text,'Unavailable');
+assert.equal(row.RightClicker._visible,false);
+assert.equal(context.SetResolutionIndex(0),false);
+console.log('GRAPHICS_FRONTEND_RESOLUTION_PASS');
